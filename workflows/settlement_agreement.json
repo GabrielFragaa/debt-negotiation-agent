@@ -1,0 +1,1020 @@
+{
+  "id": "RCLqf2ZtX1pLUs6M",
+  "name": "ATE_Termo_Acordo",
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Formata Dados Iniciais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Google Docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Docs": {
+      "main": [
+        []
+      ]
+    },
+    "Cria pasta do Cliente": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formata Dados Iniciais": {
+      "main": [
+        [
+          {
+            "node": "Formaliza dados de endereço",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Inadimplentes": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Empresas": {
+      "main": [
+        [
+          {
+            "node": "Dados Empresa Formatados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Empresa Formatados": {
+      "main": [
+        [
+          {
+            "node": "Formata Data do Dia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Inadimplentes Formatados": {
+      "main": [
+        [
+          {
+            "node": "Dados Empresas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formata Data do Dia": {
+      "main": [
+        [
+          {
+            "node": "Cria pasta do Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ALTERE AQUI1": {
+      "main": [
+        [
+          {
+            "node": "Dados Inadimplentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formaliza dados de endereço": {
+      "main": [
+        [
+          {
+            "node": "ALTERE AQUI1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive1": {
+      "main": [
+        [
+          {
+            "node": "Google Docs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cria pasta do Cliente1": {
+      "main": [
+        [
+          {
+            "node": "Google Drive1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Empresas1": {
+      "main": [
+        [
+          {
+            "node": "Dados Empresa Formatados1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Empresa Formatados1": {
+      "main": [
+        [
+          {
+            "node": "Formata Data do Dia1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados Inadimplentes Formatados1": {
+      "main": [
+        [
+          {
+            "node": "Dados Empresas1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formata Data do Dia1": {
+      "main": [
+        [
+          {
+            "node": "Cria pasta do Cliente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Dados Inadimplentes Formatados1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Dados Inadimplentes Formatados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "cpf"
+            },
+            {
+              "name": "empresa"
+            },
+            {
+              "name": "valor_corrigido"
+            },
+            {
+              "name": "valor_da_parcela"
+            },
+            {
+              "name": "vencimento_da_parcela"
+            },
+            {
+              "name": "telefonecliente"
+            },
+            {
+              "name": "rua"
+            },
+            {
+              "name": "complemento"
+            },
+            {
+              "name": "bairro"
+            },
+            {
+              "name": "cidade"
+            },
+            {
+              "name": "estado"
+            },
+            {
+              "name": "numero_da_rua"
+            },
+            {
+              "name": "opcao_de_pagamento"
+            },
+            {
+              "name": "email"
+            },
+            {
+              "name": "numero_de_parcelas"
+            }
+          ]
+        }
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -112,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "{{GOOGLE_DOC_TEMPLATE_ID}}",
+          "mode": "list",
+          "cachedResultName": "Modelo de Minuta de Acordo sem Bloqueio",
+          "cachedResultUrl": "https://docs.google.com/document/d/{{GOOGLE_DOC_TEMPLATE_ID}}/edit?usp=drivesdk"
+        },
+        "name": "=Termo de Acordo - {{ $('Dados Inadimplentes').item.json.nome_inadimplente }} x Example Collections Firm",
+        "sameFolder": false,
+        "driveId": {
+          "__rl": true,
+          "value": "{{GOOGLE_SHARED_DRIVE_ID}}",
+          "mode": "list",
+          "cachedResultName": "Drive Workspace",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/{{GOOGLE_SHARED_DRIVE_ID}}"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -368,
+        1472
+      ],
+      "id": "78e619e7-10d5-4690-bc82-c339d7ad1571",
+      "name": "Google Drive"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "[NOME DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['NOME DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CNPJ DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['CNPJ DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ENDEREÇO DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['ENDEREÇO DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CEP DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['CEP DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NOME DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['NOME DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CPF DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['CPF DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ESTADO CIVIL DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['ESTADO CIVIL DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ENDEREÇO DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['ENDEREÇO DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CEP DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados').item.json.empresa['CEP DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NOME DO INADIMPLENTE]",
+              "replaceText": "={{ $('Dados Inadimplentes Formatados').item.json.inadimplente['NOME DO INADIMPLENTE'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NACIONALIDADE INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.nacionalidade }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CPF INADIMPLENTE]",
+              "replaceText": "={{ $('Dados Inadimplentes Formatados').item.json.inadimplente['CPF INADIMPLENTE'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[EMAIL INADIMPLENTE]",
+              "replaceText": "={{ $('When Executed by Another Workflow').item.json.email }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[RUA INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.rua }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[Nº DO END. INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.numero_da_rua }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[COMPLEMENTO]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.complemento }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[BAIRRO INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.bairro }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CIDADE INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.cidade }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ESTADO INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.estado }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR TOTAL DO DÉBITO]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.valores['VALOR TOTAL DO DÉBITO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[Nº DE PARCELAS]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[N° DE PARCELAS]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[PARCELA/PARCELAS]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[PARCELA/PARCELAS]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR DA PARCELA]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[VALOR DA PARCELA]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR TOTAL DO DÉBITO EXTENSO]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[VALOR TOTAL DO DÉBITO EXTENSO]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR DA PARCELA EXTENSO]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[VALOR DA PARCELA EXTENSO]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[DATA DE VENCIMENTO DA PARCELA]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.valores['DATA DE VENCIMENTO DA PARCELA'] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        1472
+      ],
+      "id": "1d21b832-1c42-4645-b90b-a33c5a32ccc0",
+      "name": "Google Docs"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "=Inadimplente - {{ $('Dados Inadimplentes').item.json.nome_inadimplente }}",
+        "driveId": {
+          "__rl": true,
+          "value": "{{GOOGLE_SHARED_DRIVE_ID}}",
+          "mode": "list",
+          "cachedResultName": "Drive Workspace",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/{{GOOGLE_SHARED_DRIVE_ID}}"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "{{GOOGLE_FOLDER_ID}}",
+          "mode": "list",
+          "cachedResultName": "Termos de Acordo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/{{GOOGLE_FOLDER_ID}}"
+        },
+        "options": {}
+      },
+      "id": "eca60e76-7ef9-454d-b645-f249c4566b62",
+      "name": "Cria pasta do Cliente",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        1248
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node (JavaScript)\n// Objetivo (unificado):\n// 1) Formatar campos (CPF, BRL, datas, extenso etc.) e gerar replacements\n// 2) Extrair número de parcelas a partir de \"opção de pagamento\" (ex.: \"5x de R$ 715,28\" ou \"5 vezes de R$ 715,28\")\n// 3) Definir PARCELA/PARCELAS (singular se 1; plural se >1)\n// 4) Incluir esses campos no mesmo objeto de \"valores\" para uso no Google Docs\n\n// ===== Helpers =====\nfunction onlyDigits(v){return (v??'').toString().replace(/\\D/g,'');}\nfunction S(v,d=''){return (v??d).toString().trim();}\nfunction formatCPF(v){\n  const d=onlyDigits(v);\n  return d.length===11?d.replace(/^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$/,'$1.$2.$3-$4'):S(v);\n}\nfunction formatBRL(n){\n  const sanitized = String(n).replace(/[^\\d.,-]/g,'').replace(/\\.(?=\\d{3}(?:\\D|$))/g,'').replace(',', '.');\n  const num = Number(sanitized);\n  return Number.isNaN(num) ? S(n) : new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(num);\n}\nfunction numeroPorExtenso(n){\n  n=Number(n); if(!Number.isFinite(n))return'';\n  const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove'];\n  const e=['dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];\n  const d=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];\n  const c=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];\n  function trio(t){\n    t=t|0; if(t===0)return''; if(t===100)return'cem';\n    const cen=Math.floor(t/100),dez=Math.floor((t%100)/10),uni=t%10;\n    let out=[];\n    if(cen)out.push(c[cen]);\n    if(dez===1){out.push(e[uni]);}\n    else{if(dez)out.push(d[dez]); if(uni)out.push(u[uni]);}\n    return out.join(' e ');\n  }\n  const partes=[];\n  const bil=Math.floor(n/1_000_000_000);\n  const milh=Math.floor((n%1_000_000_000)/1_000_000);\n  const mil=Math.floor((n%1_000_000)/1000);\n  const rest=n%1000;\n  if(bil)partes.push(trio(bil)+(bil===1?' bilhão':' bilhões'));\n  if(milh)partes.push(trio(milh)+(milh===1?' milhão':' milhões'));\n  if(mil)partes.push(trio(mil)+' mil');\n  if(rest)partes.push(trio(rest));\n  return partes.join(' e ').replace(/\\s+/g,' ').trim();\n}\nfunction valorPorExtensoBRL(v){\n  const sanitized = String(v)\n    .replace(/[^\\d.,-]/g,'')\n    .replace(/\\.(?=\\d{3}(?:\\D|$))/g,'')\n    .replace(',', '.');\n  const num = Number(sanitized);\n  if (!Number.isFinite(num)) return S(v);\n  const inteiro = Math.floor(num);\n  const cent = Math.round((num - inteiro) * 100);\n  const intExt = inteiro === 0 ? 'zero' : numeroPorExtenso(inteiro);\n  let frase = (inteiro === 1) ? `${intExt} real` : `${intExt} reais`;\n  if (cent > 0){\n    const centExt = numeroPorExtenso(cent);\n    frase += ` e ${centExt} ${cent === 1 ? 'centavo' : 'centavos'}`;\n  }\n  return frase;\n}\n\n// ===== Helpers de data =====\nfunction parseDate(v){\n  if(!v) return null;\n  if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){ const [Y,M,D]=String(v).split('-').map(Number); return new Date(Y,M-1,D); }\n  if(/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v)){ const [D,M,Y]=String(v).split('/').map(Number); return new Date(Y,M-1,D); }\n  const d=new Date(v); return isNaN(d)?null:d;\n}\nfunction dateDDMMYYYY(v){\n  const d=parseDate(v); if(!d) return S(v);\n  const DD=String(d.getDate()).padStart(2,'0');\n  const MM=String(d.getMonth()+1).padStart(2,'0');\n  const YYYY=d.getFullYear();\n  return `${DD}/${MM}/${YYYY}`;\n}\n\n// ===== Formatador de vencimento =====\nfunction formatarVencimento(v, aVista = false){\n  const s = String(v ?? '').trim().toLowerCase();\n\n  if (\n    s === '5' ||\n    s === '5 dia util' ||\n    s === '5 dia útil' ||\n    s === '5º dia util' ||\n    s === '5º dia útil' ||\n    s.includes('dia útil') ||\n    s.includes('dia util') ||\n    s.includes('útil') ||\n    s.includes('util')\n  ) return aVista ? '5º dia útil' : '5º dia útil de cada mês';\n\n  if (\n    s === '20' ||\n    s === 'dia 20' ||\n    s === 'todo dia 20' ||\n    s === 'dia 20 de cada mês' ||\n    s === 'dia 20 de cada mes'\n  ) return aVista ? 'dia 20' : 'dia 20 de cada mês';\n\n  const d = parseDate(v);\n  if (d) return dateDDMMYYYY(v);\n\n  return S(v);\n}\n\n// ===== Extrator de número de parcelas =====\nfunction extrairNumeroParcelas(opcaoPagamento){\n  const s = String(opcaoPagamento ?? '').trim();\n\n  const m = s.match(/^(\\d+)\\s*(?:x\\b|vezes?\\b)/i);\n  if (m && m[1]) {\n    const n = parseInt(m[1], 10);\n    if (Number.isFinite(n) && n > 0) return n;\n  }\n\n  const m2 = s.match(/em\\s+(\\d+)\\s*(?:x\\b|vezes?\\b)/i);\n  if (m2 && m2[1]) {\n    const n = parseInt(m2[1], 10);\n    if (Number.isFinite(n) && n > 0) return n;\n  }\n\n  const m3 = s.match(/(\\d+)\\s+vezes?\\s+de/i);\n  if (m3 && m3[1]) {\n    const n = parseInt(m3[1], 10);\n    if (Number.isFinite(n) && n > 0) return n;\n  }\n\n  const m4 = s.match(/parcelado\\s+em\\s+(\\d+)/i);\n  if (m4 && m4[1]) {\n    const n = parseInt(m4[1], 10);\n    if (Number.isFinite(n) && n > 0) return n;\n  }\n\n  const low = s.toLowerCase();\n  if (low.includes('à vista') || low.includes('avista') || low.includes('a vista')) return 1;\n\n  return 1;\n}\n\n// ===== INPUT =====\nconst r = items[0]?.json ?? {};\n\nconst opcaoPagamento =\n  r[\"opção de pagamento\"] ??\n  r[\"opcao de pagamento\"] ??\n  r.opcao_pagamento ??\n  r.opcao ??\n  '';\n\nconst nParcelas = parseInt(r.numero_de_parcelas) || extrairNumeroParcelas(opcaoPagamento);\nconst parcelaLabel = (nParcelas === 1) ? 'PARCELA' : 'PARCELAS';\n\n// ===== VALOR DA PARCELA (à vista usa valor_corrigido) =====\nconst aVista = Number(r.valor_da_parcela) === 0;\nconst valorParcela = aVista ? r.valor_corrigido : r.valor_da_parcela;\n\n// ===== CAMPOS FORMATADOS =====\nconst valores = {\n  'CPF INADIMPLENTE': formatCPF(r.cpf),\n  'NOME DA EMPRESA': S(r.empresa),\n\n  'VALOR TOTAL DO DÉBITO': formatBRL(r.valor_corrigido),\n  'VALOR TOTAL DO DÉBITO EXTENSO': valorPorExtensoBRL(r.valor_corrigido),\n\n  'VALOR DA PARCELA': formatBRL(valorParcela),\n  'VALOR DA PARCELA EXTENSO': valorPorExtensoBRL(valorParcela),\n\n  'DATA DE VENCIMENTO DA PARCELA': formatarVencimento(r.vencimento_da_parcela, aVista),\n\n  'N° DE PARCELAS': String(nParcelas),\n  'PARCELA/PARCELAS': parcelaLabel,\n};\n\n// ===== SAÍDA =====\nfunction buildRepl(obj){\n  const out={};\n  Object.keys(obj).sort().forEach(k=>out[`[${k}]`]=String(obj[k]??''));\n  return out;\n}\n\nreturn [{\n  json: {\n    valores,\n    replacementsValores: buildRepl(valores),\n    numero_parcelas: nParcelas,\n    parcela_pluralizacao: parcelaLabel,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        256
+      ],
+      "id": "de7bb6ae-9b6b-4c77-a2c0-4c3fbadb84a2",
+      "name": "Formata Dados Iniciais"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "debitos_inadimplentes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "cpf_inadimplente",
+              "keyValue": "={{ $('When Executed by Another Workflow').item.json.cpf }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        480
+      ],
+      "id": "4c7ab966-1d3a-486f-8457-7fa6e4b1165a",
+      "name": "Dados Inadimplentes"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "empresas",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "nome_empresa",
+              "keyValue": "={{ $('Dados Inadimplentes').item.json.empresa }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        976
+      ],
+      "id": "e2cdfa5b-c0f9-494e-bf43-3f99c618442e",
+      "name": "Dados Empresas"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Helpers comuns =====\nfunction onlyDigits(v){return (v??'').toString().replace(/\\D/g,'');}\nfunction S(v,d=''){return (v??d).toString().trim();}\nfunction formatCNPJ(v){const d=onlyDigits(v);return d.length===14?d.replace(/^(\\d{2})(\\d{3})(\\d{3})(\\d{4})(\\d{2})$/,'$1.$2.$3/$4-$5'):S(v);}\nfunction formatCPF(v){const d=onlyDigits(v);return d.length===11?d.replace(/^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$/,'$1.$2.$3-$4'):S(v);}\nfunction formatCEP(v){const d=onlyDigits(v);return d.length===8?d.replace(/^(\\d{5})(\\d{3})$/,'$1-$2'):S(v);}\nfunction formatPhone(v){const d=onlyDigits(v);if(d.length===11)return d.replace(/^(\\d{2})(\\d{5})(\\d{4})$/,'($1) $2-$3');if(d.length===10)return d.replace(/^(\\d{2})(\\d{4})(\\d{4})$/,'($1) $2-$3');return S(v);}\nfunction formatBRL(n){const num=Number(String(n).replace(',','.'));return Number.isNaN(num)?S(n):new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(num);}\nfunction numeroPorExtenso(n){n=Number(n);if(!Number.isFinite(n))return'';const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove'];const e=['dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];const d=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];const c=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];function trio(t){t=t|0;if(t===0)return'';if(t===100)return'cem';const cen=Math.floor(t/100),dez=Math.floor((t%100)/10),uni=t%10;let out=[];if(cen)out.push(c[cen]);if(dez===1){out.push(e[uni]);}else{if(dez)out.push(d[dez]);if(uni)out.push(u[uni]);}return out.join(' e ');}const partes=[];const bil=Math.floor(n/1_000_000_000);const milh=Math.floor((n%1_000_000_000)/1_000_000);const mil=Math.floor((n%1_000_000)/1000);const rest=n%1000;if(bil)partes.push(trio(bil)+(bil===1?' bilhão':' bilhões'));if(milh)partes.push(trio(milh)+(milh===1?' milhão':' milhões'));if(mil)partes.push(trio(mil)+' mil');if(rest)partes.push(trio(rest));return partes.join(' e ').replace(/\\s+/g,' ').trim();}\nfunction valorPorExtensoBRL(v){const num=Number(String(v).replace(',','.'));if(Number.isNaN(num))return S(v);const inteiro=Math.floor(num);const cent=Math.round((num-inteiro)*100);let p=[];p.push(inteiro===0?'zero real':numeroPorExtenso(inteiro)+(inteiro===1?' real':' reais'));if(cent>0)p.push('e '+numeroPorExtenso(cent)+(cent===1?' centavo':' centavos'));return p.join(' ');}\nfunction parseDate(v){if(!v)return null;if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){const [Y,M,D]=v.split('-').map(Number);return new Date(Y,M-1,D);}if(/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v)){const [D,M,Y]=v.split('/').map(Number);return new Date(Y,M-1,D);}const d=new Date(v);return isNaN(d)?null:d;}\nfunction dateDDMMYYYY(v){const d=parseDate(v);if(!d)return S(v);const DD=String(d.getDate()).padStart(2,'0');const MM=String(d.getMonth()+1).padStart(2,'0');const YYYY=d.getFullYear();return `${DD}/${MM}/${YYYY}`;}\nfunction dateExtenso(v){const d=parseDate(v);if(!d)return S(v);const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return `${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;}\nfunction wordParcela(n){return Number(n)===1?'PARCELA':'PARCELAS';}\nfunction primeiraOuNao(n){return Number(n)===1?'PRIMEIRA PARCELA':'PARCELA';}\nfunction buildRepl(obj){const out={};Object.keys(obj).sort().forEach(k=>{out[`[${k}]`]=String(obj[k]??'');});return out;}\n\n// cole Helpers aqui\n\nconst r = items[0]?.json ?? {};\n\nconst empresa = {\n  'NOME DA EMPRESA': S(r.nome_empresa),\n  'CNPJ DA EMPRESA': formatCNPJ(r.cnpj_empresa),\n  'ENDEREÇO DA EMPRESA': S(r.endereco_empresa),\n  'CEP DA EMPRESA': formatCEP(r.cep_empresa),\n\n  'NOME DO SÓCIO': S(r.nome_socio),\n  'CPF DO SÓCIO': formatCPF(r.cpf_socio),\n  'ESTADO CIVIL DO SÓCIO': S(r.estado_civil_socio),\n  'ENDEREÇO DO SÓCIO': S(r.endereco_socio),\n  'CEP DO SÓCIO': formatCEP(r.cep_socio),\n\n  // opcionais fora do modelo, mas úteis\n  'BANCO DA EMPRESA': S(r.banco_empresa),\n  'AGÊNCIA DA EMPRESA': S(r.agencia_empresa),\n  'CONTA CORRENTE DA EMPRESA': S(r.conta_corrente_dv),\n};\n\nreturn [{\n  json: {\n    empresa,\n    replacementsEmpresa: buildRepl(empresa), // ex.: $json.replacementsEmpresa['[CNPJ DA EMPRESA]']\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        1248
+      ],
+      "id": "acb88d72-08e3-480a-8a48-16b944fd575f",
+      "name": "Dados Empresa Formatados"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Helpers comuns =====\nfunction onlyDigits(v){return (v??'').toString().replace(/\\D/g,'');}\nfunction S(v,d=''){return (v??d).toString().trim();}\nfunction formatCNPJ(v){const d=onlyDigits(v);return d.length===14?d.replace(/^(\\d{2})(\\d{3})(\\d{3})(\\d{4})(\\d{2})$/,'$1.$2.$3/$4-$5'):S(v);}\nfunction formatCPF(v){const d=onlyDigits(v);return d.length===11?d.replace(/^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$/,'$1.$2.$3-$4'):S(v);}\nfunction formatCEP(v){const d=onlyDigits(v);return d.length===8?d.replace(/^(\\d{5})(\\d{3})$/,'$1-$2'):S(v);}\nfunction formatPhone(v){const d=onlyDigits(v);if(d.length===11)return d.replace(/^(\\d{2})(\\d{5})(\\d{4})$/,'($1) $2-$3');if(d.length===10)return d.replace(/^(\\d{2})(\\d{4})(\\d{4})$/,'($1) $2-$3');return S(v);}\nfunction formatBRL(n){const num=Number(String(n).replace(',','.'));return Number.isNaN(num)?S(n):new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(num);}\nfunction numeroPorExtenso(n){n=Number(n);if(!Number.isFinite(n))return'';const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove'];const e=['dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];const d=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];const c=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];function trio(t){t=t|0;if(t===0)return'';if(t===100)return'cem';const cen=Math.floor(t/100),dez=Math.floor((t%100)/10),uni=t%10;let out=[];if(cen)out.push(c[cen]);if(dez===1){out.push(e[uni]);}else{if(dez)out.push(d[dez]);if(uni)out.push(u[uni]);}return out.join(' e ');}const partes=[];const bil=Math.floor(n/1_000_000_000);const milh=Math.floor((n%1_000_000_000)/1_000_000);const mil=Math.floor((n%1_000_000)/1000);const rest=n%1000;if(bil)partes.push(trio(bil)+(bil===1?' bilhão':' bilhões'));if(milh)partes.push(trio(milh)+(milh===1?' milhão':' milhões'));if(mil)partes.push(trio(mil)+' mil');if(rest)partes.push(trio(rest));return partes.join(' e ').replace(/\\s+/g,' ').trim();}\nfunction valorPorExtensoBRL(v){const num=Number(String(v).replace(',','.'));if(Number.isNaN(num))return S(v);const inteiro=Math.floor(num);const cent=Math.round((num-inteiro)*100);let p=[];p.push(inteiro===0?'zero real':numeroPorExtenso(inteiro)+(inteiro===1?' real':' reais'));if(cent>0)p.push('e '+numeroPorExtenso(cent)+(cent===1?' centavo':' centavos'));return p.join(' ');}\nfunction parseDate(v){if(!v)return null;if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){const [Y,M,D]=v.split('-').map(Number);return new Date(Y,M-1,D);}if(/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v)){const [D,M,Y]=v.split('/').map(Number);return new Date(Y,M-1,D);}const d=new Date(v);return isNaN(d)?null:d;}\nfunction dateDDMMYYYY(v){const d=parseDate(v);if(!d)return S(v);const DD=String(d.getDate()).padStart(2,'0');const MM=String(d.getMonth()+1).padStart(2,'0');const YYYY=d.getFullYear();return `${DD}/${MM}/${YYYY}`;}\nfunction dateExtenso(v){const d=parseDate(v);if(!d)return S(v);const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return `${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;}\nfunction wordParcela(n){return Number(n)===1?'PARCELA':'PARCELAS';}\nfunction primeiraOuNao(n){return Number(n)===1?'PRIMEIRA PARCELA':'PARCELA';}\nfunction buildRepl(obj){const out={};Object.keys(obj).sort().forEach(k=>{out[`[${k}]`]=String(obj[k]??'');});return out;}\n\n// cole Helpers aqui\n\nconst r = items[0]?.json ?? {};\n\nconst inad = {\n  'NOME DO INADIMPLENTE': S(r.nome_inadimplente),\n  'NACIONALIDADE INADIMPLENTE': S(r.nacionalidade_inadimplente),\n  'CPF INADIMPLENTE': formatCPF(r.cpf_inadimplente),\n  'EMAIL INADIMPLENTE': S(r.email_inadimplente),\n  'RUA INADIMPLENTE': S(r.rua_inadimplente),\n  'Nº DO END. INADIMPLENTE': S(r.numero_end_inadimplente || r.numero_inadimplente),\n  'COMPLEMENTO': S(r.complemento),\n  'BAIRRO INADIMPLENTE': S(r.bairro_inadimplente),\n  'CIDADE INADIMPLENTE': S(r.cidade_inadimplente),\n  'ESTADO INADIMPLENTE': S(r.estado_inadimplente),\n  'CEP INADIMPLENTE': formatCEP(r.cep_inadimplente),\n\n  // financeiros vindos do registro, se existirem:\n  'Nº DE PARCELAS': String(r.numero_parcelas ?? ''),\n  'PARCELA/PARCELAS': wordParcela(r.numero_parcelas ?? ''),\n  'PARCELA/PRIMEIRA PARCELA': primeiraOuNao(r.numero_parcelas ?? ''),\n  'DATA DE VENCIMENTO DA PARCELA': dateDDMMYYYY(r.data_vencimento_parcela),\n  'DATA DE VENCIMENTO DA PARCELA EXTENSO': dateExtenso(r.data_vencimento_parcela),\n};\n\nreturn [{\n  json: {\n    inadimplente: inad,\n    replacementsInadimplente: buildRepl(inad), // ex.: $json.replacementsInadimplente['[NOME DO INADIMPLENTE]']\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        976
+      ],
+      "id": "ae498c21-1d80-4f31-9f9b-c5da74d1a25a",
+      "name": "Dados Inadimplentes Formatados"
+    },
+    {
+      "parameters": {
+        "content": "## Gera Termo De Acordo\n",
+        "height": 1616,
+        "width": 2128,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        80
+      ],
+      "id": "247ad4c8-b75b-4cb3-8607-a18745bbd20a",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pega a data atual no momento da execução\nconst agora = new Date();\n\n// Lista de meses em português\nconst meses = [\n  \"janeiro\", \"fevereiro\", \"março\", \"abril\", \"maio\", \"junho\",\n  \"julho\", \"agosto\", \"setembro\", \"outubro\", \"novembro\", \"dezembro\"\n];\n\n// Extrai e formata os dados\nconst dia = agora.getDate().toString().padStart(2, '0');\nconst mes = meses[agora.getMonth()];\nconst mesCapitalizado = mes.charAt(0).toUpperCase() + mes.slice(1);\nconst ano = agora.getFullYear();\n\n// Monta a string final\nconst dataFormatada = `${dia} de ${mesCapitalizado} de ${ano}`;\n\n// Retorna no formato esperado\nreturn [\n  {\n    json: {\n      dataFormatada\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        1248
+      ],
+      "id": "77940594-3287-4eb3-ab91-fb6685d02011",
+      "name": "Formata Data do Dia"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4044cffe-2cbb-4700-85ce-bd5e82773dd6",
+              "name": "EVOLUTIONAPIKEY",
+              "value": "{{EVOLUTION_API_KEY}}",
+              "type": "string"
+            },
+            {
+              "id": "08620f0a-5bbe-48b9-ac97-baa4a5f5010f",
+              "name": "EVOLUTIONURL",
+              "value": "https://example.com/",
+              "type": "string"
+            },
+            {
+              "id": "fc0ebe8e-1d58-48f6-8853-38510b933cf2",
+              "name": "EVOLUTIONINSTANCE",
+              "value": "info",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        256
+      ],
+      "id": "826d79b4-bbcf-4a48-8359-24536e81761b",
+      "name": "ALTERE AQUI1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb09675b-f610-426b-ba4e-09362c1f7635",
+              "name": "rua",
+              "value": "={{ $('When Executed by Another Workflow').item.json.rua }}",
+              "type": "string"
+            },
+            {
+              "id": "baf522fe-f090-45a7-b018-7699e4457f7c",
+              "name": "complemento",
+              "value": "={{ $('When Executed by Another Workflow').item.json.complemento }}",
+              "type": "string"
+            },
+            {
+              "id": "be641741-07a5-44f9-a583-9c041c14ba93",
+              "name": "bairro",
+              "value": "={{ $('When Executed by Another Workflow').item.json.bairro }}",
+              "type": "string"
+            },
+            {
+              "id": "6cf022e3-1f15-4c2a-a0f0-48841ec1a9e5",
+              "name": "cidade",
+              "value": "={{ $('When Executed by Another Workflow').item.json.cidade }}",
+              "type": "string"
+            },
+            {
+              "id": "bdc640a3-d981-4dc1-898d-80fa74042063",
+              "name": "estado",
+              "value": "={{ $('When Executed by Another Workflow').item.json.estado }}",
+              "type": "string"
+            },
+            {
+              "id": "1afef2ba-8fe0-440e-915e-a5687d3b31a9",
+              "name": "numero_da_rua",
+              "value": "={{ $('When Executed by Another Workflow').item.json.numero_da_rua }}",
+              "type": "string"
+            },
+            {
+              "id": "8eeb2ecd-5d0b-421a-b134-fae22e521a43",
+              "name": "nacionalidade",
+              "value": "Brasileiro",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        336,
+        256
+      ],
+      "id": "66831c60-cdfa-48c6-a16c-1fb5e04919e0",
+      "name": "Formaliza dados de endereço"
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "{{GOOGLE_DOC_TEMPLATE_GUARANTOR_ID}}",
+          "mode": "list",
+          "cachedResultName": "Modelo de Minuta de Acordo sem Bloqueio (Com Avalista)",
+          "cachedResultUrl": "https://docs.google.com/document/d/{{GOOGLE_DOC_TEMPLATE_GUARANTOR_ID}}/edit?usp=drivesdk"
+        },
+        "name": "=Termo de Acordo - {{ $('Dados Inadimplentes').item.json.nome_inadimplente }} x Example Collections Firm",
+        "sameFolder": false,
+        "driveId": {
+          "__rl": true,
+          "value": "{{GOOGLE_SHARED_DRIVE_ID}}",
+          "mode": "list",
+          "cachedResultName": "Drive Workspace",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/{{GOOGLE_SHARED_DRIVE_ID}}"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        1424
+      ],
+      "id": "704e6c4f-8ba4-414f-8fc9-9d56edc4a0d6",
+      "name": "Google Drive1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "[NOME DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['NOME DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CNPJ DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['CNPJ DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ENDEREÇO DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['ENDEREÇO DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CEP DA EMPRESA]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['CEP DA EMPRESA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NOME DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['NOME DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CPF DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['CPF DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ESTADO CIVIL DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['ESTADO CIVIL DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ENDEREÇO DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['ENDEREÇO DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CEP DO SÓCIO]",
+              "replaceText": "={{ $('Dados Empresa Formatados1').item.json.empresa['CEP DO SÓCIO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NOME DO INADIMPLENTE]",
+              "replaceText": "={{ $('Dados Inadimplentes Formatados1').item.json.inadimplente['NOME DO INADIMPLENTE'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NACIONALIDADE INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.nacionalidade }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CPF INADIMPLENTE]",
+              "replaceText": "={{ $('Dados Inadimplentes Formatados1').item.json.inadimplente['CPF INADIMPLENTE'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[EMAIL INADIMPLENTE]",
+              "replaceText": "={{ $('When Executed by Another Workflow').item.json.email }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[RUA INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.rua }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[Nº DO END. INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.numero_da_rua }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[COMPLEMENTO]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.complemento }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[BAIRRO INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.bairro }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CIDADE INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.cidade }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[ESTADO INADIMPLENTE]",
+              "replaceText": "={{ $('Formaliza dados de endereço').item.json.estado }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR TOTAL DO DÉBITO]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.valores['VALOR TOTAL DO DÉBITO'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[Nº DE PARCELAS]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[N° DE PARCELAS]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[PARCELA/PARCELAS]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[PARCELA/PARCELAS]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR DA PARCELA]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[VALOR DA PARCELA]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR TOTAL DO DÉBITO EXTENSO]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[VALOR TOTAL DO DÉBITO EXTENSO]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[VALOR DA PARCELA EXTENSO]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.replacementsValores['[VALOR DA PARCELA EXTENSO]'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[DATA DE VENCIMENTO DA PARCELA]",
+              "replaceText": "={{ $('Formata Dados Iniciais').item.json.valores['DATA DE VENCIMENTO DA PARCELA'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[NOME DO AVALISTA]",
+              "replaceText": "={{ $('Dados Inadimplentes Formatados1').item.json.inadimplente[\"NOME DO AVALISTA\"] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CPF DO AVALISTA]",
+              "replaceText": "={{ $('Dados Inadimplentes Formatados1').item.json.inadimplente[\"CPF AVALISTA\"] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        800,
+        1424
+      ],
+      "id": "3e4a09d0-a07b-47a1-bf19-3e81a52b0c6b",
+      "name": "Google Docs1"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "=Inadimplente - {{ $('Dados Inadimplentes').item.json.nome_inadimplente }}",
+        "driveId": {
+          "__rl": true,
+          "value": "{{GOOGLE_SHARED_DRIVE_ID}}",
+          "mode": "list",
+          "cachedResultName": "Drive Workspace",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/{{GOOGLE_SHARED_DRIVE_ID}}"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "{{GOOGLE_FOLDER_ID}}",
+          "mode": "list",
+          "cachedResultName": "Termos de Acordo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/{{GOOGLE_FOLDER_ID}}"
+        },
+        "options": {}
+      },
+      "id": "d440014a-0bb2-4c72-a72d-86f385cccedf",
+      "name": "Cria pasta do Cliente1",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1168,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "empresas",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "nome_empresa",
+              "keyValue": "={{ $('Dados Inadimplentes').item.json.empresa }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        928
+      ],
+      "id": "6baeb03a-b4b4-43be-b4e5-a7346c969976",
+      "name": "Dados Empresas1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Helpers comuns =====\nfunction onlyDigits(v){return (v??'').toString().replace(/\\D/g,'');}\nfunction S(v,d=''){return (v??d).toString().trim();}\nfunction formatCNPJ(v){const d=onlyDigits(v);return d.length===14?d.replace(/^(\\d{2})(\\d{3})(\\d{3})(\\d{4})(\\d{2})$/,'$1.$2.$3/$4-$5'):S(v);}\nfunction formatCPF(v){const d=onlyDigits(v);return d.length===11?d.replace(/^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$/,'$1.$2.$3-$4'):S(v);}\nfunction formatCEP(v){const d=onlyDigits(v);return d.length===8?d.replace(/^(\\d{5})(\\d{3})$/,'$1-$2'):S(v);}\nfunction formatPhone(v){const d=onlyDigits(v);if(d.length===11)return d.replace(/^(\\d{2})(\\d{5})(\\d{4})$/,'($1) $2-$3');if(d.length===10)return d.replace(/^(\\d{2})(\\d{4})(\\d{4})$/,'($1) $2-$3');return S(v);}\nfunction formatBRL(n){const num=Number(String(n).replace(',','.'));return Number.isNaN(num)?S(n):new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(num);}\nfunction numeroPorExtenso(n){n=Number(n);if(!Number.isFinite(n))return'';const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove'];const e=['dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];const d=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];const c=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];function trio(t){t=t|0;if(t===0)return'';if(t===100)return'cem';const cen=Math.floor(t/100),dez=Math.floor((t%100)/10),uni=t%10;let out=[];if(cen)out.push(c[cen]);if(dez===1){out.push(e[uni]);}else{if(dez)out.push(d[dez]);if(uni)out.push(u[uni]);}return out.join(' e ');}const partes=[];const bil=Math.floor(n/1_000_000_000);const milh=Math.floor((n%1_000_000_000)/1_000_000);const mil=Math.floor((n%1_000_000)/1000);const rest=n%1000;if(bil)partes.push(trio(bil)+(bil===1?' bilhão':' bilhões'));if(milh)partes.push(trio(milh)+(milh===1?' milhão':' milhões'));if(mil)partes.push(trio(mil)+' mil');if(rest)partes.push(trio(rest));return partes.join(' e ').replace(/\\s+/g,' ').trim();}\nfunction valorPorExtensoBRL(v){const num=Number(String(v).replace(',','.'));if(Number.isNaN(num))return S(v);const inteiro=Math.floor(num);const cent=Math.round((num-inteiro)*100);let p=[];p.push(inteiro===0?'zero real':numeroPorExtenso(inteiro)+(inteiro===1?' real':' reais'));if(cent>0)p.push('e '+numeroPorExtenso(cent)+(cent===1?' centavo':' centavos'));return p.join(' ');}\nfunction parseDate(v){if(!v)return null;if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){const [Y,M,D]=v.split('-').map(Number);return new Date(Y,M-1,D);}if(/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v)){const [D,M,Y]=v.split('/').map(Number);return new Date(Y,M-1,D);}const d=new Date(v);return isNaN(d)?null:d;}\nfunction dateDDMMYYYY(v){const d=parseDate(v);if(!d)return S(v);const DD=String(d.getDate()).padStart(2,'0');const MM=String(d.getMonth()+1).padStart(2,'0');const YYYY=d.getFullYear();return `${DD}/${MM}/${YYYY}`;}\nfunction dateExtenso(v){const d=parseDate(v);if(!d)return S(v);const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return `${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;}\nfunction wordParcela(n){return Number(n)===1?'PARCELA':'PARCELAS';}\nfunction primeiraOuNao(n){return Number(n)===1?'PRIMEIRA PARCELA':'PARCELA';}\nfunction buildRepl(obj){const out={};Object.keys(obj).sort().forEach(k=>{out[`[${k}]`]=String(obj[k]??'');});return out;}\n\n// cole Helpers aqui\n\nconst r = items[0]?.json ?? {};\n\nconst empresa = {\n  'NOME DA EMPRESA': S(r.nome_empresa),\n  'CNPJ DA EMPRESA': formatCNPJ(r.cnpj_empresa),\n  'ENDEREÇO DA EMPRESA': S(r.endereco_empresa),\n  'CEP DA EMPRESA': formatCEP(r.cep_empresa),\n\n  'NOME DO SÓCIO': S(r.nome_socio),\n  'CPF DO SÓCIO': formatCPF(r.cpf_socio),\n  'ESTADO CIVIL DO SÓCIO': S(r.estado_civil_socio),\n  'ENDEREÇO DO SÓCIO': S(r.endereco_socio),\n  'CEP DO SÓCIO': formatCEP(r.cep_socio),\n\n  // opcionais fora do modelo, mas úteis\n  'BANCO DA EMPRESA': S(r.banco_empresa),\n  'AGÊNCIA DA EMPRESA': S(r.agencia_empresa),\n  'CONTA CORRENTE DA EMPRESA': S(r.conta_corrente_dv),\n};\n\nreturn [{\n  json: {\n    empresa,\n    replacementsEmpresa: buildRepl(empresa), // ex.: $json.replacementsEmpresa['[CNPJ DA EMPRESA]']\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        1200
+      ],
+      "id": "77c46d3c-1b94-48e6-8880-b8f7539b8e9f",
+      "name": "Dados Empresa Formatados1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Helpers comuns =====\nfunction onlyDigits(v){return (v??'').toString().replace(/\\D/g,'');}\nfunction S(v,d=''){return (v??d).toString().trim();}\nfunction formatCNPJ(v){const d=onlyDigits(v);return d.length===14?d.replace(/^(\\d{2})(\\d{3})(\\d{3})(\\d{4})(\\d{2})$/,'$1.$2.$3/$4-$5'):S(v);}\nfunction formatCPF(v){const d=onlyDigits(v);return d.length===11?d.replace(/^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$/,'$1.$2.$3-$4'):S(v);}\nfunction formatCEP(v){const d=onlyDigits(v);return d.length===8?d.replace(/^(\\d{5})(\\d{3})$/,'$1-$2'):S(v);}\nfunction formatPhone(v){const d=onlyDigits(v);if(d.length===11)return d.replace(/^(\\d{2})(\\d{5})(\\d{4})$/,'($1) $2-$3');if(d.length===10)return d.replace(/^(\\d{2})(\\d{4})(\\d{4})$/,'($1) $2-$3');return S(v);}\nfunction formatBRL(n){const num=Number(String(n).replace(',','.'));return Number.isNaN(num)?S(n):new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(num);}\nfunction numeroPorExtenso(n){n=Number(n);if(!Number.isFinite(n))return'';const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove'];const e=['dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];const d=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];const c=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];function trio(t){t=t|0;if(t===0)return'';if(t===100)return'cem';const cen=Math.floor(t/100),dez=Math.floor((t%100)/10),uni=t%10;let out=[];if(cen)out.push(c[cen]);if(dez===1){out.push(e[uni]);}else{if(dez)out.push(d[dez]);if(uni)out.push(u[uni]);}return out.join(' e ');}const partes=[];const bil=Math.floor(n/1_000_000_000);const milh=Math.floor((n%1_000_000_000)/1_000_000);const mil=Math.floor((n%1_000_000)/1000);const rest=n%1000;if(bil)partes.push(trio(bil)+(bil===1?' bilhão':' bilhões'));if(milh)partes.push(trio(milh)+(milh===1?' milhão':' milhões'));if(mil)partes.push(trio(mil)+' mil');if(rest)partes.push(trio(rest));return partes.join(' e ').replace(/\\s+/g,' ').trim();}\nfunction valorPorExtensoBRL(v){const num=Number(String(v).replace(',','.'));if(Number.isNaN(num))return S(v);const inteiro=Math.floor(num);const cent=Math.round((num-inteiro)*100);let p=[];p.push(inteiro===0?'zero real':numeroPorExtenso(inteiro)+(inteiro===1?' real':' reais'));if(cent>0)p.push('e '+numeroPorExtenso(cent)+(cent===1?' centavo':' centavos'));return p.join(' ');}\nfunction parseDate(v){if(!v)return null;if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){const [Y,M,D]=v.split('-').map(Number);return new Date(Y,M-1,D);}if(/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v)){const [D,M,Y]=v.split('/').map(Number);return new Date(Y,M-1,D);}const d=new Date(v);return isNaN(d)?null:d;}\nfunction dateDDMMYYYY(v){const d=parseDate(v);if(!d)return S(v);const DD=String(d.getDate()).padStart(2,'0');const MM=String(d.getMonth()+1).padStart(2,'0');const YYYY=d.getFullYear();return `${DD}/${MM}/${YYYY}`;}\nfunction dateExtenso(v){const d=parseDate(v);if(!d)return S(v);const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return `${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;}\nfunction wordParcela(n){return Number(n)===1?'PARCELA':'PARCELAS';}\nfunction primeiraOuNao(n){return Number(n)===1?'PRIMEIRA PARCELA':'PARCELA';}\nfunction buildRepl(obj){const out={};Object.keys(obj).sort().forEach(k=>{out[`[${k}]`]=String(obj[k]??'');});return out;}\n\n// ===== Dados recebidos =====\nconst r = items[0]?.json ?? {};\n\n// ===== Montagem do objeto de inadimplente =====\nconst inad = {\n  'NOME DO INADIMPLENTE': S(r.nome_inadimplente),\n  'NACIONALIDADE INADIMPLENTE': S(r.nacionalidade_inadimplente),\n  'CPF INADIMPLENTE': formatCPF(r.cpf_inadimplente),\n\n  // NOVOS CAMPOS DO AVALISTA\n  'NOME DO AVALISTA': S(r.nome_avalista),\n  'CPF AVALISTA': formatCPF(r.cpf_avalista),\n\n  'EMAIL INADIMPLENTE': S(r.email_inadimplente),\n  'RUA INADIMPLENTE': S(r.rua_inadimplente),\n  'Nº DO END. INADIMPLENTE': S(r.numero_end_inadimplente || r.numero_inadimplente),\n  'COMPLEMENTO': S(r.complemento),\n  'BAIRRO INADIMPLENTE': S(r.bairro_inadimplente),\n  'CIDADE INADIMPLENTE': S(r.cidade_inadimplente),\n  'ESTADO INADIMPLENTE': S(r.estado_inadimplente),\n  'CEP INADIMPLENTE': formatCEP(r.cep_inadimplente),\n\n  // Dados financeiros\n  'Nº DE PARCELAS': String(r.numero_parcelas ?? ''),\n  'PARCELA/PARCELAS': wordParcela(r.numero_parcelas ?? ''),\n  'PARCELA/PRIMEIRA PARCELA': primeiraOuNao(r.numero_parcelas ?? ''),\n  'DATA DE VENCIMENTO DA PARCELA': dateDDMMYYYY(r.data_vencimento_parcela),\n  'DATA DE VENCIMENTO DA PARCELA EXTENSO': dateExtenso(r.data_vencimento_parcela),\n};\n\n// ===== Retorno =====\nreturn [{\n  json: {\n    inadimplente: inad,\n    replacementsInadimplente: buildRepl(inad)\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        928
+      ],
+      "id": "8ad83933-131c-4620-9eab-667f86395e71",
+      "name": "Dados Inadimplentes Formatados1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pega a data atual no momento da execução\nconst agora = new Date();\n\n// Lista de meses em português\nconst meses = [\n  \"janeiro\", \"fevereiro\", \"março\", \"abril\", \"maio\", \"junho\",\n  \"julho\", \"agosto\", \"setembro\", \"outubro\", \"novembro\", \"dezembro\"\n];\n\n// Extrai e formata os dados\nconst dia = agora.getDate().toString().padStart(2, '0');\nconst mes = meses[agora.getMonth()];\nconst mesCapitalizado = mes.charAt(0).toUpperCase() + mes.slice(1);\nconst ano = agora.getFullYear();\n\n// Monta a string final\nconst dataFormatada = `${dia} de ${mesCapitalizado} de ${ano}`;\n\n// Retorna no formato esperado\nreturn [\n  {\n    json: {\n      dataFormatada\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        1200
+      ],
+      "id": "418f65d3-2961-4ce6-bafc-ccf373a7d7fc",
+      "name": "Formata Data do Dia1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5e8eb5ee-a1af-4a3a-8e36-feeefda7e8b9",
+              "leftValue": "={{$json.nome_avalista}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        320,
+        624
+      ],
+      "id": "1189a447-29ff-4faa-8ab2-95c2e311b574",
+      "name": "If"
+    }
+  ]
+}

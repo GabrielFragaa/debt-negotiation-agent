@@ -1,0 +1,266 @@
+{
+  "id": "YBeQJMgwopxpHFuI",
+  "name": "CONSULTA_CLIENTE",
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "connections": {
+    "Gerar sessionID": {
+      "main": [
+        [
+          {
+            "node": "cria_cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "existe?": {
+      "main": [
+        [
+          {
+            "node": "Puxa status do atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gerar sessionID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cria_cliente": {
+      "main": [
+        [
+          {
+            "node": "Puxa status do atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "busca_cliente": {
+      "main": [
+        [
+          {
+            "node": "existe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clientes_b": {
+      "main": [
+        [
+          {
+            "node": "dados_cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dados_cliente1": {
+      "main": [
+        [
+          {
+            "node": "busca_cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "resposta": {
+      "main": [
+        []
+      ]
+    },
+    "Puxa status do atendimento": {
+      "main": [
+        [
+          {
+            "node": "resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar sessionID1": {
+      "main": [
+        [
+          {
+            "node": "cria_cliente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "existe?1": {
+      "main": [
+        [
+          {
+            "node": "Puxa status do atendimento1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gerar sessionID1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cria_cliente1": {
+      "main": [
+        [
+          {
+            "node": "Puxa status do atendimento1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "busca_cliente1": {
+      "main": [
+        [
+          {
+            "node": "existe?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dados_cliente": {
+      "main": [
+        [
+          {
+            "node": "busca_cliente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Puxa status do atendimento1": {
+      "main": [
+        [
+          {
+            "node": "resposta1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "action": "generate"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "name": "Gerar sessionID"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.set",
+      "name": "resposta"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.if",
+      "name": "existe?"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabase",
+      "name": "cria_cliente"
+    },
+    {
+      "parameters": {
+        "alwaysOutputData": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "name": "busca_cliente"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "name": "clientes_b"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.set",
+      "name": "dados_cliente1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.postgres",
+      "name": "Puxa status do atendimento"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabase",
+      "name": "negociacao"
+    },
+    {
+      "parameters": {
+        "action": "generate"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "name": "Gerar sessionID1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.set",
+      "name": "resposta1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.if",
+      "name": "existe?1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabase",
+      "name": "cria_cliente1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabase",
+      "name": "busca_cliente1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.set",
+      "name": "dados_cliente"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.postgres",
+      "name": "Puxa status do atendimento1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabase",
+      "name": "negociacao1"
+    }
+  ]
+}

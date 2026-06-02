@@ -1,0 +1,358 @@
+{
+  "id": "nxlM1uo8npvjFdBo",
+  "name": "TRAT_ENVIO_MSG",
+  "active": true,
+  "settings": {
+    "binaryMode": "separate"
+  },
+  "connections": {
+    "evo_saida_b": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "resposta_imagem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Busca Telefone1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Text Classifier1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser  Chain": {
+      "main": [
+        [
+          {
+            "node": "Split de Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menos que 240 Caracteres": {
+      "main": [
+        [
+          {
+            "node": "resposta_texto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "resposta_texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split de Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Cria Histórico Supabase1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "Adiciona CHAT supabase1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Atualiza CHAT Supabase1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca Telefone1": {
+      "main": [
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier1": {
+      "main": [
+        [
+          {
+            "node": "Menos que 240 Caracteres",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Postgres1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "If14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Evolution API10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evolution API10": {
+      "main": [
+        [
+          {
+            "node": "PARAR ISIS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If14": {
+      "main": [
+        [
+          {
+            "node": "Evolution API8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Evolution API11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "name": "evo_saida_b"
+    },
+    {
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "name": "resposta_imagem"
+    },
+    {
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "name": "resposta_texto"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "name": "OpenAI3"
+    },
+    {
+      "type": "n8n-nodes-base.splitInBatches",
+      "name": "Loop Over Items3"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "name": "OutputParser1"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "name": "Parser Chain"
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "name": "Menos que 240 Caracteres"
+    },
+    {
+      "type": "n8n-nodes-base.splitOut",
+      "name": "Split de Mensagem"
+    },
+    {
+      "type": "n8n-nodes-base.wait",
+      "name": "1 segundo"
+    },
+    {
+      "type": "n8n-nodes-base.merge",
+      "name": "Merge"
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "name": "If5"
+    },
+    {
+      "type": "n8n-nodes-base.supabase",
+      "name": "Busca Telefone1"
+    },
+    {
+      "type": "n8n-nodes-base.supabase",
+      "name": "Adiciona CHAT supabase1"
+    },
+    {
+      "type": "n8n-nodes-base.supabase",
+      "name": "Atualiza CHAT Supabase1"
+    },
+    {
+      "type": "n8n-nodes-base.supabase",
+      "name": "Cria Histórico Supabase1"
+    },
+    {
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "name": "resposta_texto1"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "name": "Text Classifier1"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "name": "OpenAI Chat Model6"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "name": "OpenAI Chat Model7"
+    },
+    {
+      "type": "n8n-nodes-base.postgres",
+      "name": "Postgres1"
+    },
+    {
+      "type": "n8n-nodes-base.aggregate",
+      "name": "Aggregate"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "name": "AI Agent"
+    },
+    {
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "name": "Evolution API8"
+    },
+    {
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "name": "Evolution API10"
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "name": "If11"
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "name": "If15"
+    },
+    {
+      "type": "n8n-nodes-base.noOp",
+      "name": "No Operation, do nothing2"
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "name": "If14"
+    },
+    {
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "name": "Evolution API11"
+    },
+    {
+      "type": "n8n-nodes-base.redis",
+      "name": "PARAR ISIS"
+    },
+    {
+      "type": "n8n-nodes-base.set",
+      "name": "resposta"
+    }
+  ]
+}

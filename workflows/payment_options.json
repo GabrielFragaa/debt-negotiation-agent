@@ -1,0 +1,63 @@
+{
+  "id": "hTEavOCA8FjF9DDH",
+  "name": "ATE_Formas_Pagamento",
+  "active": true,
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Busca Dados Inadimplente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca Dados Inadimplente": {
+      "main": [
+        [
+          {
+            "node": "Trata Dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trata Dados": {
+      "main": [
+        [
+          {
+            "node": "Retorna opções disponíveis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retorna opções disponíveis": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "type": "n8n-nodes-base.supabase",
+      "name": "Busca Dados Inadimplente"
+    },
+    {
+      "type": "n8n-nodes-base.set",
+      "name": "Trata Dados"
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "name": "Retorna opções disponíveis"
+    }
+  ]
+}

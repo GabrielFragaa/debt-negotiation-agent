@@ -1,0 +1,105 @@
+{
+  "id": "PY4KVLbUvUQ4xxSJ",
+  "name": "ATE_Corrigir_Valor",
+  "active": true,
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Recebe valor original e datas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recebe valor original e datas": {
+      "main": [
+        [
+          {
+            "node": "Código para formatação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Código para formatação": {
+      "main": [
+        [
+          {
+            "node": "Requisição de Índices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Requisição de Índices": {
+      "main": [
+        [
+          {
+            "node": "Código para correção monetária e juros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Código para correção monetária e juros": {
+      "main": [
+        [
+          {
+            "node": "Postgres_Salvar_Contexto_Negociacao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres_Salvar_Contexto_Negociacao": {
+      "main": [
+        [
+          {
+            "node": "resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "type": "n8n-nodes-base.set",
+      "name": "Recebe valor original e datas"
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "name": "Código para formatação"
+    },
+    {
+      "type": "n8n-nodes-base.httpRequest",
+      "name": "Requisição de Índices",
+      "note": "calls external monetary-index API (INPC/IPCA); API key REDACTED"
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "name": "Código para correção monetária e juros"
+    },
+    {
+      "type": "n8n-nodes-base.postgres",
+      "name": "Postgres_Salvar_Contexto_Negociacao",
+      "note": "UPSERT contexto_negociacao ON CONFLICT(sessionid)"
+    },
+    {
+      "type": "n8n-nodes-base.set",
+      "name": "resposta"
+    }
+  ]
+}
